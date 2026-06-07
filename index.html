@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrightSmile Dental — Your Smile, Our Passion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'ui-sans-serif', 'system-ui'],
+            serif: ['Instrument Serif', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', ui-sans-serif, system-ui; background: #000; color: #fff; overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: rgba(52,211,153,0.4); border-radius: 3px; }
+
+    .border-gradient { position: relative; }
+    .border-gradient::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      background: linear-gradient(225deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(52,211,153,0.15); }
+      50% { box-shadow: 0 0 40px rgba(52,211,153,0.35); }
+    }
+    @keyframes marquee-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* WhatsApp pulse ring */
+    @keyframes wa-pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .animate-slide-right { animation: slideRight 0.8s ease-out forwards; }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .animate-marquee { animation: marquee-left 60s linear infinite; }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glow-bg {
+      background: radial-gradient(800px 400px at 50% 50%, rgba(16,185,129,0.12), transparent 70%);
+    }
+    .glow-bg-sm {
+      background: radial-gradient(400px 200px at 50% 50%, rgba(16,185,129,0.1), transparent 70%);
+    }
+
+    .time-slot { transition: all 0.2s ease; }
+    .time-slot:hover { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.5); }
+    .time-slot.selected { background: rgba(52,211,153,0.2); border-color: rgba(52,211,153,0.7); color: #34d399; }
+
+    .cal-day { transition: all 0.2s ease; }
+    .cal-day:hover:not(.disabled) { background: rgba(52,211,153,0.15); color: #34d399; }
+    .cal-day.selected { background: #34d399; color: #000; font-weight: 600; }
+    .cal-day.today { border: 1px solid rgba(52,211,153,0.5); }
+    .cal-day.disabled { opacity: 0.2; cursor: not-allowed; }
+
+    .toast { animation: fadeUp 0.4s ease-out forwards; }
+    .toast-exit { animation: fadeOut 0.3s ease-in forwards; }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    .btn-shimmer {
+      background: linear-gradient(110deg, #34d399 0%, #6ee7b7 25%, #34d399 50%, #6ee7b7 75%, #34d399 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    .review-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .review-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+
+    .service-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(0,0,0,0.4); }
+    .service-card:hover .service-icon { transform: scale(1.1); color: #34d399; }
+    .service-icon { transition: transform 0.3s ease, color 0.3s ease; }
+
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .mobile-menu.open { max-height: 400px; }
+
+    .stat-number {
+      background: linear-gradient(135deg, #34d399, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html { scroll-behavior: smooth; }
+    .star { color: #fbbf24; }
+
+    /* ===== WhatsApp Floating Button ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 30px rgba(37,211,102,0.55);
+      background: #20bd5a;
+    }
+    .whatsapp-float:active {
+      transform: scale(0.95);
+    }
+    .whatsapp-float .wa-pulse {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #25D366;
+      animation: wa-pulse-ring 1.8s ease-out infinite;
+      z-index: -1;
+    }
+    .whatsapp-float svg { position: relative; z-index: 1; }
+
+    /* Tooltip */
+    .whatsapp-float .wa-tooltip {
+      position: absolute;
+      right: 72px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      color: #111;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform: translateY(-50%) translateX(8px);
+    }
+    .whatsapp-float .wa-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-left-color: #fff;
+      border-right: 0;
+    }
+    .whatsapp-float:hover .wa-tooltip {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @media (max-width: 640px) {
+      .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        bottom: 20px;
+        right: 20px;
+      }
+      .whatsapp-float .wa-tooltip { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+  <!-- ===== WhatsApp Floating Button ===== -->
+  <a href="https://wa.me/1234567890?text=Hi%20BrightSmile%20Dental!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <span class="wa-pulse"></span>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="wa-tooltip">Chat with us on WhatsApp</span>
+  </a>
+
+  <!-- Spline 3D Background -->
+  <div class="fixed inset-0 z-[-10] overflow-hidden">
+    <iframe src="https://my.spline.design/glowingplanetparticles-HmCVKutonlFn3Oqqe6DI9nWi/" frameborder="0" width="100%" height="100%" style="pointer-events:none;"></iframe>
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-black/50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#34d399" stroke-width="2"/>
+          <path d="M16 8c-2 0-4 1.5-4 4 0 2 1 3 2 5s2 7 2 7 .5-5 2-7 2-3 2-5c0-2.5-2-4-4-4z" fill="#34d399"/>
+        </svg>
+        <span class="text-xl font-semibold tracking-tight">Bright<span class="text-emerald-400">Smile</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-sm text-white/70 hover:text-white transition-colors duration-150">Services</a>
+        <a href="#about" class="text-sm text-white/70 hover:text-white transition-colors duration-150">About</a>
+        <a href="#reviews" class="text-sm text-white/70 hover:text-white transition-colors duration-150">Reviews</a>
+        <a href="#booking" class="text-sm text-white/70 hover:text-white transition-colors duration-150">Book Now</a>
+        <a href="#contact" class="text-sm text-white/70 hover:text-white transition-colors duration-150">Contact</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4">
+        <a href="tel:+1234567890" class="text-sm text-white/70 hover:text-white transition flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (123) 456-7890
+        </a>
+        <a href="#booking" class="bg-emerald-400 hover:bg-emerald-300 text-black text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-lg shadow-emerald-900/25">
+          Book Appointment
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white/80 hover:text-white" onclick="toggleMenu()">
+        <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="close-icon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-black/90 backdrop-blur-xl border-t border-white/5">
+      <div class="px-6 py-4 flex flex-col gap-4">
+        <a href="#services" class="text-sm text-white/70 hover:text-white transition py-2" onclick="toggleMenu()">Services</a>
+        <a href="#about" class="text-sm text-white/70 hover:text-white transition py-2" onclick="toggleMenu()">About</a>
+        <a href="#reviews" class="text-sm text-white/70 hover:text-white transition py-2" onclick="toggleMenu()">Reviews</a>
+        <a href="#booking" class="text-sm text-white/70 hover:text-white transition py-2" onclick="toggleMenu()">Book Now</a>
+        <a href="#contact" class="text-sm text-white/70 hover:text-white transition py-2" onclick="toggleMenu()">Contact</a>
+        <a href="#booking" class="bg-emerald-400 hover:bg-emerald-300 text-black text-sm font-medium px-5 py-3 rounded-full text-center transition" onclick="toggleMenu()">Book Appointment</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 sm:pt-40 pb-20 sm:pb-28 glow-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="animate-fade-up opacity-0" style="animation-fill-mode:forwards;">
+            <span class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-emerald-400 bg-emerald-400/10 px-4 py-2 rounded-full border border-emerald-400/20 mb-6">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Accepting New Patients
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tighter leading-[0.95] animate-fade-up opacity-0 delay-100" style="animation-fill-mode:forwards;">
+            Your Smile<br>
+            Deserves the<br>
+            <span class="font-serif italic text-emerald-400">Best Care</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-white/60 max-w-lg leading-relaxed animate-fade-up opacity-0 delay-200" style="animation-fill-mode:forwards;">
+            Experience world-class dental care in a comfortable, modern environment. From routine checkups to cosmetic transformations — we make every visit worth smiling about.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4 animate-fade-up opacity-0 delay-300" style="animation-fill-mode:forwards;">
+            <a href="#booking" class="btn-shimmer text-black font-medium text-sm px-8 py-3.5 rounded-full text-center shadow-lg shadow-emerald-900/25 hover:shadow-emerald-900/40 transition-shadow">
+              Book Your Visit
+            </a>
+            <a href="#services" class="border border-white/15 hover:bg-white/5 text-white font-medium text-sm px-8 py-3.5 rounded-full text-center transition-all duration-300">
+              Explore Services
+            </a>
+          </div>
+
+          <div class="mt-10 flex items-center gap-6 animate-fade-up opacity-0 delay-400" style="animation-fill-mode:forwards;">
+            <div class="flex -space-x-2">
+              <img src="https://picsum.photos/seed/patient1/64/64.jpg" class="w-8 h-8 rounded-full border-2 border-black object-cover">
+              <img src="https://picsum.photos/seed/patient2/64/64.jpg" class="w-8 h-8 rounded-full border-2 border-black object-cover">
+              <img src="https://picsum.photos/seed/patient3/64/64.jpg" class="w-8 h-8 rounded-full border-2 border-black object-cover">
+              <img src="https://picsum.photos/seed/patient4/64/64.jpg" class="w-8 h-8 rounded-full border-2 border-black object-cover">
+              <span class="w-8 h-8 rounded-full border-2 border-black bg-emerald-400/20 text-emerald-400 text-xs font-medium flex items-center justify-center">5K+</span>
+            </div>
+            <div>
+              <div class="flex gap-0.5">
+                <svg width="14" height="14" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="text-xs text-white/50 mt-1">5,000+ Happy Patients</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative animate-fade-up opacity-0 delay-300 hidden lg:block" style="animation-fill-mode:forwards;">
+          <div class="relative rounded-3xl overflow-hidden border border-white/10 animate-pulse-glow">
+            <img src="Dentist-header.jpg" alt="Modern dental office" class="w-full h-[500px] object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              
+                
+                
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 bg-emerald-400 text-black text-xs font-bold px-4 py-2 rounded-full animate-float shadow-lg shadow-emerald-900/30">
+            ★ Top Rated 2024
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+        <div>
+          <p class="stat-number text-3xl sm:text-4xl font-semibold" data-count="15">0</p>
+          <p class="text-sm text-white/50 mt-2">Years Experience</p>
+        </div>
+        <div>
+          <p class="stat-number text-3xl sm:text-4xl font-semibold" data-count="5000">0</p>
+          <p class="text-sm text-white/50 mt-2">Happy Patients</p>
+        </div>
+        <div>
+          <p class="stat-number text-3xl sm:text-4xl font-semibold" data-count="12">0</p>
+          <p class="text-sm text-white/50 mt-2">Expert Dentists</p>
+        </div>
+        <div>
+          <p class="stat-number text-3xl sm:text-4xl font-semibold" data-count="98">0</p>
+          <p class="text-sm text-white/50 mt-2">% Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-medium tracking-widest uppercase text-emerald-400">What We Offer</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter mt-4 leading-[0.95]">
+          Comprehensive Dental<br><span class="font-serif italic text-emerald-400">Services</span>
+        </h2>
+        <p class="text-white/60 mt-4 text-sm sm:text-base leading-relaxed">From preventive care to advanced cosmetic procedures, we provide everything your smile needs under one roof.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+        <div class="service-card border-gradient rounded-2xl p-6 sm:p-8 bg-white/[0.03] reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+            <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold tracking-tight">General Dentistry</h3>
+          <p class="text-sm text-white/60 mt-2 leading-relaxed">Regular checkups, cleanings, fillings, and preventive care to keep your teeth healthy year-round.</p>
+        </div>
+
+        <div class="service-card border-gradient rounded-2xl p-6 sm:p-8 bg-white/[0.03] reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+            <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold tracking-tight">Cosmetic Dentistry</h3>
+          <p class="text-sm text-white/60 mt-2 leading-relaxed">Veneers, bonding, and smile makeovers designed to give you the stunning smile you've always wanted.</p>
+        </div>
+
+        <div class="service-card border-gradient rounded-2xl p-6 sm:p-8 bg-white/[0.03] reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+            <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold tracking-tight">Teeth Whitening</h3>
+          <p class="text-sm text-white/60 mt-2 leading-relaxed">Professional in-office and take-home whitening treatments for a brighter, more radiant smile.</p>
+        </div>
+
+        <div class="service-card border-gradient rounded-2xl p-6 sm:p-8 bg-white/[0.03] reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+            <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold tracking-tight">Dental Implants</h3>
+          <p class="text-sm text-white/60 mt-2 leading-relaxed">Permanent tooth replacement solutions that look, feel, and function just like your natural teeth.</p>
+        </div>
+
+        <div class="service-card border-gradient rounded-2xl p-6 sm:p-8 bg-white/[0.03] reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+            <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold tracking-tight">Orthodontics</h3>
+          <p class="text-sm text-white/60 mt-2 leading-relaxed">Invisalign and traditional braces to straighten your teeth and correct bite issues for all ages.</p>
+        </div>
+
+        <div class="service-card border-gradient rounded-2xl p-6 sm:p-8 bg-white/[0.03] reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+            <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold tracking-tight">Emergency Care</h3>
+          <p class="text-sm text-white/60 mt-2 leading-relaxed">24/7 emergency dental services for sudden pain, trauma, or urgent dental situations. We're here when you need us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 sm:py-28 glow-bg-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-white/10">
+            <img src="dentist.jpg" alt="Our dental team" class="w-full h-[400px] sm:h-[500px] object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="text-xs font-medium tracking-widest uppercase text-emerald-400">Why Choose Us</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter mt-4 leading-[0.95]">
+            Where Expertise Meets<br><span class="font-serif italic text-emerald-400">Compassion</span>
+          </h2>
+          <p class="text-white/60 mt-5 text-sm sm:text-base leading-relaxed">
+            At BrightSmile Dental, we believe exceptional dental care goes beyond clinical expertise. It's about creating an experience where you feel heard, comfortable, and confident in your treatment plan.
+          </p>
+
+          <div class="mt-8 space-y-5">
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">State-of-the-Art Technology</h4>
+                <p class="text-sm text-white/50 mt-1">3D imaging, laser dentistry, and digital impressions for precise, comfortable treatments.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Pain-Free Promise</h4>
+                <p class="text-sm text-white/50 mt-1">Sedation options and gentle techniques ensure every procedure is as comfortable as possible.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Flexible Payment Plans</h4>
+                <p class="text-sm text-white/50 mt-1">We work with all major insurances and offer financing so cost is never a barrier to care.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-medium tracking-widest uppercase text-emerald-400">Schedule Your Visit</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter mt-4 leading-[0.95]">
+          Book Your<br><span class="font-serif italic text-emerald-400">Appointment</span>
+        </h2>
+        <p class="text-white/60 mt-4 text-sm sm:text-base leading-relaxed">Select your preferred date and time below. It only takes a minute — we'll confirm your appointment instantly.</p>
+      </div>
+
+      <div class="mt-14 max-w-4xl mx-auto">
+        <div class="border-gradient rounded-3xl bg-white/[0.03] backdrop-blur-sm p-6 sm:p-8 lg:p-10 reveal">
+          <div class="flex items-center justify-center gap-2 mb-10">
+            <div id="step-ind-1" class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-emerald-400 text-black text-xs font-bold flex items-center justify-center">1</span>
+              <span class="text-sm font-medium text-white hidden sm:inline">Details</span>
+            </div>
+            <div class="w-8 sm:w-16 h-px bg-white/10"></div>
+            <div id="step-ind-2" class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-white/10 text-white/50 text-xs font-bold flex items-center justify-center step-circle">2</span>
+              <span class="text-sm font-medium text-white/50 hidden sm:inline step-label">Schedule</span>
+            </div>
+            <div class="w-8 sm:w-16 h-px bg-white/10"></div>
+            <div id="step-ind-3" class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-white/10 text-white/50 text-xs font-bold flex items-center justify-center step-circle">3</span>
+              <span class="text-sm font-medium text-white/50 hidden sm:inline step-label">Confirm</span>
+            </div>
+          </div>
+
+          <div id="step-1" class="booking-step">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="text-xs font-medium text-white/50 uppercase tracking-wider mb-2 block">Full Name *</label>
+                <input id="fname" type="text" placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-emerald-400/50 focus:bg-white/[0.07] transition-all duration-200">
+                <p id="fname-err" class="text-xs text-red-400 mt-1 hidden">Please enter your name</p>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-white/50 uppercase tracking-wider mb-2 block">Phone Number *</label>
+                <input id="fphone" type="tel" placeholder="(555) 123-4567" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-emerald-400/50 focus:bg-white/[0.07] transition-all duration-200">
+                <p id="fphone-err" class="text-xs text-red-400 mt-1 hidden">Please enter your phone number</p>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-white/50 uppercase tracking-wider mb-2 block">Email Address</label>
+                <input id="femail" type="email" placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-emerald-400/50 focus:bg-white/[0.07] transition-all duration-200">
+              </div>
+              <div>
+                <label class="text-xs font-medium text-white/50 uppercase tracking-wider mb-2 block">Service Needed</label>
+                <select id="fservice" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400/50 focus:bg-white/[0.07] transition-all duration-200 appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.5)%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: right 16px center;">
+                  <option value="" class="bg-black">Select a service</option>
+                  <option value="general" class="bg-black">General Checkup</option>
+                  <option value="cosmetic" class="bg-black">Cosmetic Dentistry</option>
+                  <option value="whitening" class="bg-black">Teeth Whitening</option>
+                  <option value="implants" class="bg-black">Dental Implants</option>
+                  <option value="orthodontics" class="bg-black">Orthodontics / Invisalign</option>
+                  <option value="emergency" class="bg-black">Emergency Care</option>
+                  <option value="other" class="bg-black">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-8 flex justify-end">
+              <button onclick="goToStep(2)" class="bg-emerald-400 hover:bg-emerald-300 text-black font-medium text-sm px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-emerald-900/25">
+                Next: Choose Date & Time
+                <svg class="inline-block ml-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="step-2" class="booking-step hidden">
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div>
+                <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Select Date
+                </h3>
+                <div class="bg-white/[0.03] rounded-2xl p-4 border border-white/10">
+                  <div class="flex items-center justify-between mb-4">
+                    <button onclick="changeMonth(-1)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <span id="cal-month-year" class="text-sm font-semibold"></span>
+                    <button onclick="changeMonth(1)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-7 gap-1 text-center">
+                    <span class="text-[10px] text-white/30 font-medium py-1">SUN</span>
+                    <span class="text-[10px] text-white/30 font-medium py-1">MON</span>
+                    <span class="text-[10px] text-white/30 font-medium py-1">TUE</span>
+                    <span class="text-[10px] text-white/30 font-medium py-1">WED</span>
+                    <span class="text-[10px] text-white/30 font-medium py-1">THU</span>
+                    <span class="text-[10px] text-white/30 font-medium py-1">FRI</span>
+                    <span class="text-[10px] text-white/30 font-medium py-1">SAT</span>
+                  </div>
+                  <div id="cal-days" class="grid grid-cols-7 gap-1 mt-1"></div>
+                </div>
+                <p id="date-err" class="text-xs text-red-400 mt-2 hidden">Please select a date</p>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Select Time
+                </h3>
+                <div id="time-slots" class="grid grid-cols-3 gap-2"></div>
+                <p id="time-err" class="text-xs text-red-400 mt-2 hidden">Please select a time slot</p>
+              </div>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+              <button onclick="goToStep(1)" class="border border-white/15 hover:bg-white/5 text-white font-medium text-sm px-6 py-3.5 rounded-full transition-all duration-300">
+                <svg class="inline-block mr-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                Back
+              </button>
+              <button onclick="goToStep(3)" class="bg-emerald-400 hover:bg-emerald-300 text-black font-medium text-sm px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-emerald-900/25">
+                Review Booking
+                <svg class="inline-block ml-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="step-3" class="booking-step hidden">
+            <div class="text-center max-w-md mx-auto">
+              <div class="w-16 h-16 rounded-2xl bg-emerald-400/10 flex items-center justify-center mx-auto mb-5">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3 class="text-xl font-semibold tracking-tight">Review Your Appointment</h3>
+              <p class="text-sm text-white/50 mt-2">Please confirm the details below</p>
+
+              <div class="mt-6 bg-white/[0.03] rounded-2xl p-5 border border-white/10 text-left space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span class="text-white/50">Name</span>
+                  <span id="conf-name" class="font-medium"></span>
+                </div>
+                <div class="h-px bg-white/5"></div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-white/50">Phone</span>
+                  <span id="conf-phone" class="font-medium"></span>
+                </div>
+                <div class="h-px bg-white/5"></div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-white/50">Service</span>
+                  <span id="conf-service" class="font-medium text-emerald-400"></span>
+                </div>
+                <div class="h-px bg-white/5"></div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-white/50">Date</span>
+                  <span id="conf-date" class="font-medium"></span>
+                </div>
+                <div class="h-px bg-white/5"></div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-white/50">Time</span>
+                  <span id="conf-time" class="font-medium"></span>
+                </div>
+              </div>
+
+              <div class="mt-8 flex justify-between gap-3">
+                <button onclick="goToStep(2)" class="border border-white/15 hover:bg-white/5 text-white font-medium text-sm px-6 py-3.5 rounded-full transition-all duration-300 flex-1">
+                  Edit
+                </button>
+                <button onclick="confirmBooking()" class="btn-shimmer text-black font-medium text-sm px-8 py-3.5 rounded-full transition-shadow shadow-lg shadow-emerald-900/25 hover:shadow-emerald-900/40 flex-1">
+                  Confirm Booking
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="step-success" class="booking-step hidden">
+            <div class="text-center py-8">
+              <div class="w-20 h-20 rounded-full bg-emerald-400/20 flex items-center justify-center mx-auto mb-6 animate-pulse-glow">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3 class="text-2xl font-semibold tracking-tight">Appointment Booked!</h3>
+              <p class="text-white/60 mt-3 text-sm max-w-sm mx-auto leading-relaxed">Your appointment has been confirmed. We'll send a reminder to your phone. See you soon!</p>
+              <button onclick="resetBooking()" class="mt-8 border border-white/15 hover:bg-white/5 text-white font-medium text-sm px-8 py-3.5 rounded-full transition-all duration-300">
+                Book Another Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="py-20 sm:py-28 glow-bg-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-medium tracking-widest uppercase text-emerald-400">Testimonials</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter mt-4 leading-[0.95]">
+          What Our Patients<br><span class="font-serif italic text-emerald-400">Are Saying</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+        <div class="review-card border-gradient rounded-2xl p-6 bg-white/[0.03] reveal">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed">"I've been terrified of dentists my whole life, but BrightSmile changed everything. Dr. Sarah was incredibly gentle and patient. The whole team made me feel at ease. Best dental experience I've ever had!"</p>
+          <div class="flex items-center gap-3 mt-5 pt-5 border-t border-white/5">
+            <img src="https://picsum.photos/seed/review1/64/64.jpg" alt="Emily R." class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium">Emily Richardson</p>
+              <p class="text-xs text-white/40">General Checkup Patient</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card border-gradient rounded-2xl p-6 bg-white/[0.03] reveal">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed">"Got my Invisalign done here and the results are incredible! My teeth are perfectly straight now. The payment plan was super flexible too. Dr. Michael really knows his stuff — highly recommend!"</p>
+          <div class="flex items-center gap-3 mt-5 pt-5 border-t border-white/5">
+            <img src="https://picsum.photos/seed/review2/64/64.jpg" alt="James T." class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium">James Torres</p>
+              <p class="text-xs text-white/40">Invisalign Patient</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card border-gradient rounded-2xl p-6 bg-white/[0.03] reveal">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed">"The teeth whitening results blew my mind! My smile is 5 shades brighter and it looks so natural. The whole process was quick and painless. Worth every penny!"</p>
+          <div class="flex items-center gap-3 mt-5 pt-5 border-t border-white/5">
+            <img src="https://picsum.photos/seed/review3/64/64.jpg" alt="Sofia M." class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium">Sofia Martinez</p>
+              <p class="text-xs text-white/40">Whitening Patient</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card border-gradient rounded-2xl p-6 bg-white/[0.03] reveal">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed">"Had a dental emergency on a Sunday and they got me in within an hour. The entire staff was calm and professional. Saved my tooth and my sanity. Can't thank them enough!"</p>
+          <div class="flex items-center gap-3 mt-5 pt-5 border-t border-white/5">
+            <img src="https://picsum.photos/seed/review4/64/64.jpg" alt="David K." class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium">David Kim</p>
+              <p class="text-xs text-white/40">Emergency Patient</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card border-gradient rounded-2xl p-6 bg-white/[0.03] reveal">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed">"My daughter used to cry at the dentist, but not anymore! The pediatric team here is amazing — she actually looks forward to her visits now. The kid-friendly room is a game changer."</p>
+          <div class="flex items-center gap-3 mt-5 pt-5 border-t border-white/5">
+            <img src="https://picsum.photos/seed/review5/64/64.jpg" alt="Rachel P." class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium">Rachel Patel</p>
+              <p class="text-xs text-white/40">Pediatric Patient Parent</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card border-gradient rounded-2xl p-6 bg-white/[0.03] reveal">
+          <div class="flex gap-1 mb-4">
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-sm text-white/70 leading-relaxed">"Got a full implant done and you literally can't tell it's not my real tooth. The 3D scanning tech they use is next level. Dr. Chen walked me through every step. Exceptional care from start to finish."</p>
+          <div class="flex items-center gap-3 mt-5 pt-5 border-t border-white/5">
+            <img src="https://picsum.photos/seed/review6/64/64.jpg" alt="Mark W." class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium">Mark Williams</p>
+              <p class="text-xs text-white/40">Implant Patient</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center reveal">
+        <div class="inline-flex items-center gap-3 bg-white/[0.03] border border-white/10 rounded-full px-6 py-3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <div class="text-left">
+            <div class="flex gap-0.5">
+              <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" fill="#fbbf24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="text-xs text-white/50">4.9/5 from 500+ Google Reviews</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 sm:py-28">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+      <div class="border-gradient rounded-3xl bg-white/[0.03] p-10 sm:p-16 glow-bg-sm">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter leading-[0.95]">
+          Ready for a<br><span class="font-serif italic text-emerald-400">Brighter Smile?</span>
+        </h2>
+        <p class="text-white/60 mt-4 text-sm sm:text-base max-w-md mx-auto leading-relaxed">New patients welcome! Book your first consultation today and take the first step toward the smile you deserve.</p>
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#booking" class="btn-shimmer text-black font-medium text-sm px-8 py-3.5 rounded-full shadow-lg shadow-emerald-900/25">
+            Book Appointment
+          </a>
+          <a href="tel:+1234567890" class="border border-white/15 hover:bg-white/5 text-white font-medium text-sm px-8 py-3.5 rounded-full transition-all duration-300 flex items-center justify-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call (123) 456-7890
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="border-t border-white/5 py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="14" stroke="#34d399" stroke-width="2"/>
+              <path d="M16 8c-2 0-4 1.5-4 4 0 2 1 3 2 5s2 7 2 7 .5-5 2-7 2-3 2-5c0-2.5-2-4-4-4z" fill="#34d399"/>
+            </svg>
+            <span class="text-lg font-semibold tracking-tight">Bright<span class="text-emerald-400">Smile</span></span>
+          </a>
+          <p class="text-sm text-white/40 leading-relaxed">Providing exceptional dental care with compassion and expertise since 2009.</p>
+          <div class="flex gap-3 mt-5">
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold mb-4">Services</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#services" class="text-sm text-white/40 hover:text-white transition">General Dentistry</a></li>
+            <li><a href="#services" class="text-sm text-white/40 hover:text-white transition">Cosmetic Dentistry</a></li>
+            <li><a href="#services" class="text-sm text-white/40 hover:text-white transition">Teeth Whitening</a></li>
+            <li><a href="#services" class="text-sm text-white/40 hover:text-white transition">Dental Implants</a></li>
+            <li><a href="#services" class="text-sm text-white/40 hover:text-white transition">Orthodontics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold mb-4">Clinic Hours</h4>
+          <ul class="space-y-2.5">
+            <li class="text-sm text-white/40">Mon – Fri: 8AM – 8PM</li>
+            <li class="text-sm text-white/40">Saturday: 9AM – 5PM</li>
+            <li class="text-sm text-white/40">Sunday: Closed</li>
+            <li class="text-sm text-emerald-400 font-medium mt-3">Emergency: 24/7</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold mb-4">Contact</h4>
+          <ul class="space-y-2.5">
+            <li class="text-sm text-white/40">123 Dental Avenue, Suite 200</li>
+            <li class="text-sm text-white/40">New York, NY 10001</li>
+            <li><a href="tel:+1234567890" class="text-sm text-white/40 hover:text-white transition">(123) 456-7890</a></li>
+            <li><a href="mailto:hello@brightsmile.com" class="text-sm text-white/40 hover:text-white transition">hello@brightsmile.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-white/30">© 2024 BrightSmile Dental. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-xs text-white/30 hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="text-xs text-white/30 hover:text-white transition">Terms of Service</a>
+          <a href="#" class="text-xs text-white/30 hover:text-white transition">HIPAA Notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      menu.classList.toggle('open');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-400/10 border-emerald-400/30 text-emerald-400',
+        error: 'bg-red-400/10 border-red-400/30 text-red-400',
+        info: 'bg-blue-400/10 border-blue-400/30 text-blue-400'
+      };
+      const icons = {
+        success: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        error: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+      toast.className = `toast flex items-center gap-3 px-5 py-3.5 rounded-xl border backdrop-blur-xl text-sm font-medium ${colors[type]}`;
+      toast.innerHTML = `${icons[type]}<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('toast-exit');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+    let selectedDate = null;
+    let selectedTime = null;
+
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    function renderCalendar() {
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      document.getElementById('cal-month-year').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+      const container = document.getElementById('cal-days');
+      container.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        container.innerHTML += `<div></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(currentYear, currentMonth, day);
+        const isPast = date < today;
+        const isSunday = date.getDay() === 0;
+        const isDisabled = isPast || isSunday;
+        const isToday = date.getTime() === today.getTime();
+        const isSelected = selectedDate && date.getTime() === selectedDate.getTime();
+
+        let classes = 'cal-day w-full aspect-square rounded-lg flex items-center justify-center text-xs cursor-pointer';
+        if (isDisabled) classes += ' disabled text-white/20';
+        else if (isSelected) classes += ' selected';
+        else if (isToday) classes += ' today text-white/80';
+        else classes += ' text-white/60';
+
+        const el = document.createElement('button');
+        el.className = classes;
+        el.textContent = day;
+        if (!isDisabled) {
+          el.addEventListener('click', () => {
+            selectedDate = new Date(currentYear, currentMonth, day);
+            renderCalendar();
+            renderTimeSlots();
+            document.getElementById('date-err').classList.add('hidden');
+          });
+        }
+        container.appendChild(el);
+      }
+    }
+
+    function changeMonth(dir) {
+      currentMonth += dir;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderCalendar();
+    }
+
+    const timeSlots = [
+      '8:00 AM','8:30 AM','9:00 AM','9:30 AM',
+      '10:00 AM','10:30 AM','11:00 AM','11:30 AM',
+      '12:00 PM','12:30 PM','1:00 PM','1:30 PM',
+      '2:00 PM','2:30 PM','3:00 PM','3:30 PM',
+      '4:00 PM','4:30 PM','5:00 PM','5:30 PM',
+      '6:00 PM','6:30 PM','7:00 PM','7:30 PM'
+    ];
+
+    function renderTimeSlots() {
+      const container = document.getElementById('time-slots');
+      container.innerHTML = '';
+      const unavailable = new Set();
+      if (selectedDate) {
+        const seed = selectedDate.getDate() * 7;
+        unavailable.add(seed % 24);
+        unavailable.add((seed + 5) % 24);
+        unavailable.add((seed + 11) % 24);
+      }
+
+      timeSlots.forEach((slot, i) => {
+        const isUnavailable = unavailable.has(i);
+        const isSelected = selectedTime === slot;
+        const btn = document.createElement('button');
+        let classes = 'time-slot rounded-lg py-2.5 text-xs font-medium border text-center';
+        if (isUnavailable) {
+          classes += ' border-white/5 text-white/20 cursor-not-allowed line-through opacity-40';
+        } else if (isSelected) {
+          classes += ' selected border-emerald-400/70';
+        } else {
+          classes += ' border-white/10 text-white/60';
+        }
+        btn.className = classes;
+        btn.textContent = slot;
+        if (!isUnavailable) {
+          btn.addEventListener('click', () => {
+            selectedTime = slot;
+            renderTimeSlots();
+            document.getElementById('time-err').classList.add('hidden');
+          });
+        }
+        container.appendChild(btn);
+      });
+    }
+
+    let currentStep = 1;
+
+    function goToStep(step) {
+      if (step === 2 && currentStep === 1) {
+        let valid = true;
+        const name = document.getElementById('fname').value.trim();
+        const phone = document.getElementById('fphone').value.trim();
+        if (!name) { document.getElementById('fname-err').classList.remove('hidden'); valid = false; }
+        else { document.getElementById('fname-err').classList.add('hidden'); }
+        if (!phone) { document.getElementById('fphone-err').classList.remove('hidden'); valid = false; }
+        else { document.getElementById('fphone-err').classList.add('hidden'); }
+        if (!valid) { showToast('Please fill in the required fields', 'error'); return; }
+      }
+
+      if (step === 3 && currentStep === 2) {
+        let valid = true;
+        if (!selectedDate) { document.getElementById('date-err').classList.remove('hidden'); valid = false; }
+        if (!selectedTime) { document.getElementById('time-err').classList.remove('hidden'); valid = false; }
+        if (!valid) { showToast('Please select a date and time', 'error'); return; }
+
+        document.getElementById('conf-name').textContent = document.getElementById('fname').value;
+        document.getElementById('conf-phone').textContent = document.getElementById('fphone').value;
+        const serviceEl = document.getElementById('fservice');
+        document.getElementById('conf-service').textContent = serviceEl.options[serviceEl.selectedIndex].text || 'Not specified';
+        document.getElementById('conf-date').textContent = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        document.getElementById('conf-time').textContent = selectedTime;
+      }
+
+      document.querySelectorAll('.booking-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`step-${step}`).classList.remove('hidden');
+
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById(`step-ind-${i}`);
+        const circle = ind.querySelector('span:first-child');
+        const label = ind.querySelector('span:last-child');
+        if (i <= step) {
+          circle.className = 'w-8 h-8 rounded-full bg-emerald-400 text-black text-xs font-bold flex items-center justify-center';
+          if (label) label.className = 'text-sm font-medium text-white hidden sm:inline';
+        } else {
+          circle.className = 'w-8 h-8 rounded-full bg-white/10 text-white/50 text-xs font-bold flex items-center justify-center step-circle';
+          if (label) label.className = 'text-sm font-medium text-white/50 hidden sm:inline step-label';
+        }
+      }
+
+      currentStep = step;
+    }
+
+    function confirmBooking() {
+      document.querySelectorAll('.booking-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById('step-success').classList.remove('hidden');
+      showToast('Appointment booked successfully!', 'success');
+    }
+
+    function resetBooking() {
+      document.getElementById('fname').value = '';
+      document.getElementById('fphone').value = '';
+      document.getElementById('femail').value = '';
+      document.getElementById('fservice').selectedIndex = 0;
+      selectedDate = null;
+      selectedTime = null;
+      currentStep = 1;
+      document.querySelectorAll('.booking-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById('step-1').classList.remove('hidden');
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById(`step-ind-${i}`);
+        const circle = ind.querySelector('span:first-child');
+        const label = ind.querySelector('span:last-child');
+        if (i === 1) {
+          circle.className = 'w-8 h-8 rounded-full bg-emerald-400 text-black text-xs font-bold flex items-center justify-center';
+          if (label) label.className = 'text-sm font-medium text-white hidden sm:inline';
+        } else {
+          circle.className = 'w-8 h-8 rounded-full bg-white/10 text-white/50 text-xs font-bold flex items-center justify-center step-circle';
+          if (label) label.className = 'text-sm font-medium text-white/50 hidden sm:inline step-label';
+        }
+      }
+      renderCalendar();
+      renderTimeSlots();
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counters = entry.target.querySelectorAll('[data-count]');
+          counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-count'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            const updateCounter = () => {
+              current += step;
+              if (current < target) {
+                counter.textContent = Math.floor(current).toLocaleString() + (target === 98 ? '%' : target === 15 ? '+' : '+');
+                requestAnimationFrame(updateCounter);
+              } else {
+                counter.textContent = target.toLocaleString() + (target === 98 ? '%' : target === 15 ? '+' : '+');
+              }
+            };
+            updateCounter();
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.querySelector('[data-count]')) counterObserver.observe(el);
+    });
+
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.background = window.scrollY > 50 ? 'rgba(0,0,0,0.8)' : 'rgba(0,0,0,0.5)';
+    });
+
+    renderCalendar();
+    renderTimeSlots();
+  </script>
+
+</body>
+</html>
